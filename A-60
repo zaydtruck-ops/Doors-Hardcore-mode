@@ -1,0 +1,96 @@
+local spawner = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Doors/Entity%20Spawner/V2/Source.lua"))()
+
+local SoundService = game.SoundService
+
+local sound = Instance.new("Sound")
+sound.Name = "A-60"
+sound.SoundId = "rbxassetid://101395573137763"
+sound.Volume = 1
+sound.Looped = false
+sound.Parent = SoundService
+
+local entity = spawner.Create({
+    Entity = {
+        Name = "A-60",
+        Asset = "rbxassetid://72272737139686",
+        HeightOffset = 0
+    },
+
+    Lights = {
+        Flicker = {
+            Enabled = false,
+            Duration = 9
+        },
+        Shatter = true,
+        Repair = false
+    },
+
+    CameraShake = {
+        Enabled = true,
+        Range = 100,
+        Values = {8, 25, 0.1, 1}
+    },
+    Earthquake = {
+        Enabled = false
+    },
+    Movement = {
+        Speed = 345,
+        Delay = 9,
+        Reversed = false
+    },
+
+    Rebounding = {
+        Enabled = true,
+        Type = "Ambush",
+        Min = 3,
+        Max = 4,
+        Delay = 1
+    },
+
+    Damage = {
+        Enabled = true,
+        Range = 50,
+        Amount = 60000
+    },
+
+    Crucifixion = {
+        Enabled = false,
+        Range = 40,
+        Resist = false,
+        Break = true
+    },
+
+    Death = {
+        Type = "Guiding",
+        Hints = {},
+        Cause = "A-60, The Multimonster"
+    }
+})
+
+entity:SetCallback("OnSpawned", function()
+    print("Entity has spawned")
+
+    local CameraShaker = require(game.ReplicatedStorage.CameraShaker)
+    local camara = game.Workspace.CurrentCamera
+    local camShake = CameraShaker.new(Enum.RenderPriority.Camera.Value, function(shakeCf)
+        camara.CFrame = camara.CFrame * shakeCf
+    end)
+    task.wait(2)
+    camShake:Start()
+    camShake:ShakeOnce(16, 5, 1, 6, 2, 0.5)
+end)
+
+entity:SetCallback("OnDamagePlayer", function(newHealth)
+end)
+
+entity:Run()
+
+task.delay(10, function()
+    if sound and sound.Parent then
+        sound:Play()
+    end
+end)
+
+sound.Ended:Connect(function()
+    sound:Destroy()
+end)
