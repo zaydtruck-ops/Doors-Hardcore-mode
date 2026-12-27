@@ -118,7 +118,7 @@ local function RunRebound(IsFirst)
             HeightOffset = 2
         },
         Movement = {
-            Speed = 60,
+            Speed = 100,
             Delay = 5,
             Reversed = true
         },
